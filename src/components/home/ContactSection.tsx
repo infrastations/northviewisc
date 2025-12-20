@@ -99,7 +99,7 @@ const ContactSection = () => {
           {/* Map */}
           <div className="bg-card rounded-2xl shadow-card overflow-hidden h-[500px]">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3649.7234567890123!2d90.42385231534567!3d23.82234567890123!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDQ5JzIwLjQiTiA5MMKwMjUnMzUuMyJF!5e0!3m2!1sen!2sbd!4v1234567890123"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1824.5!2d90.42430602526679!3d23.830772441331426!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c62fb5555555%3A0x5555555555555555!2sNorthview%20International%20School%20%26%20College!5e0!3m2!1sen!2sbd!4v1703091600000"
               width="100%"
               height="100%"
               style={{ border: 0 }}

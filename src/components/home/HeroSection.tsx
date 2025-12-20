@@ -33,11 +33,8 @@ const HeroSection = () => {
           </h1>
 
           {/* Subheading */}
-          <p className="text-xl md:text-2xl text-primary-foreground/90 mb-4 font-bengali animate-fade-up stagger-2">
-            আস্সালামু আলাইকুম ওয়ারাহমাতুল্লাহ
-          </p>
-          <p className="text-lg text-primary-foreground/80 max-w-2xl mx-auto mb-10 animate-fade-up stagger-3">
-            Pre Play to Class Ten | English Version | Multimedia Classrooms | Air Conditioned Campus
+          <p className="text-lg text-primary-foreground/80 max-w-2xl mx-auto mb-10 animate-fade-up stagger-2">
+            Building tomorrow's leaders with quality education and strong values
           </p>
 
           {/* CTA Buttons */}
@@ -49,7 +46,7 @@ const HeroSection = () => {
               </Button>
             </Link>
             <Link to="/about-us/school-speech">
-              <Button size="lg" variant="outline" className="border-2 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 px-8 py-6 text-lg backdrop-blur-sm">
+              <Button size="lg" className="bg-secondary text-secondary-foreground hover:bg-gold-dark px-8 py-6 text-lg shadow-gold">
                 Learn More
               </Button>
             </Link>
