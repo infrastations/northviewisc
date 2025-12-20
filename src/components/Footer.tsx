@@ -26,7 +26,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* About School */}
           <div className="space-y-4">
-            <img src={logo} alt="Northview" className="h-16 brightness-0 invert" />
+            <img src={logo} alt="Northview" className="h-16" />
             <p className="text-primary-foreground/80 text-sm leading-relaxed">
               Northview International School & College is committed to providing quality education 
               with a focus on academic excellence, moral values, and holistic development.

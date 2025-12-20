@@ -22,7 +22,10 @@ const WelcomeSection = () => {
             <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-secondary/20 to-transparent rounded-bl-full"></div>
             
             <div className="relative z-10">
-              <p className="text-xl md:text-2xl font-bengali text-foreground/90 leading-relaxed mb-6">
+              <p className="text-xl md:text-2xl font-bengali text-foreground/90 leading-relaxed mb-4">
+                আস্সালামু আলাইকুম ওয়ারাহমাতুল্লাহ
+              </p>
+              <p className="text-lg md:text-xl font-bengali text-foreground/80 leading-relaxed mb-6">
                 Northview International School & College​​ - এর পক্ষ থেকে জানাই স্বাগতম ও শুভেচ্ছা। পৃথিবীর সাথে তাল মিলিয়ে দেশ যখন এগিয়ে যাচ্ছে আমরা কেন তাহলে অন্যদের চেয়ে পিছিয়ে থাকবো? আপনারা জেনে আনন্দিত হবেন যে, বাংলা একাডেমী কর্তৃক নির্ধারিত শুদ্ধ উচ্চারণের অঙ্গীকার নিয়ে আমরা সৃজনশীল শিক্ষা দানের উদ্দেশ্যে যুগোপযোগী ও আধুনিক স্কুল প্রতিষ্ঠার লক্ষ্যে একটি যুগান্তকারী উদ্যোগ গ্রহণ করেছি।
               </p>
 
