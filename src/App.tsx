@@ -4,6 +4,16 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
+import WelcomeMessage from "./pages/WelcomeMessage";
+import ApplyNow from "./pages/ApplyNow";
+import SchoolSpeech from "./pages/about/SchoolSpeech";
+import ChairmanMessage from "./pages/about/ChairmanMessage";
+import ViceChairmanMessage from "./pages/about/ViceChairmanMessage";
+import DirectorsMessage from "./pages/about/DirectorsMessage";
+import PrincipalMessage from "./pages/about/PrincipalMessage";
+import VicePrincipalMessage from "./pages/about/VicePrincipalMessage";
+import Awards from "./pages/about/Awards";
+import WhyStudy from "./pages/about/WhyStudy";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -16,7 +26,16 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="/welcome-message" element={<WelcomeMessage />} />
+          <Route path="/apply" element={<ApplyNow />} />
+          <Route path="/about-us/school-speech" element={<SchoolSpeech />} />
+          <Route path="/about-us/chairman-message" element={<ChairmanMessage />} />
+          <Route path="/about-us/vice-chairman-message" element={<ViceChairmanMessage />} />
+          <Route path="/about-us/directors-message" element={<DirectorsMessage />} />
+          <Route path="/about-us/principal-message" element={<PrincipalMessage />} />
+          <Route path="/about-us/vice-principal-message" element={<VicePrincipalMessage />} />
+          <Route path="/about-us/awards" element={<Awards />} />
+          <Route path="/about-us/why-study" element={<WhyStudy />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
