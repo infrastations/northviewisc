@@ -1,6 +1,4 @@
 import { Card, CardContent } from "@/components/ui/card";
-import maleAvatar from "@/assets/male-avatar.png";
-import femaleAvatar from "@/assets/female-avatar.png";
 
 const teachers = [
   { name: "Dr. Masudur Rahman", role: "Principal", gender: "male" },
@@ -36,6 +34,115 @@ const teachers = [
   { name: "Nurjahan Akter", role: "Asst. Teacher", gender: "female" },
 ];
 
+// Color palettes for variety
+const bgColors = [
+  "#E8F5E9", "#E3F2FD", "#FFF3E0", "#F3E5F5", "#E0F7FA",
+  "#FBE9E7", "#E8EAF6", "#F1F8E9", "#FCE4EC", "#E0F2F1",
+  "#FFF8E1", "#EDE7F6", "#E1F5FE", "#FFEBEE", "#F9FBE7",
+];
+
+const dressColors = [
+  "#1565C0", "#7B1FA2", "#C62828", "#00838F", "#558B2F",
+  "#6A1B9A", "#AD1457", "#00695C", "#4527A0", "#D84315",
+  "#1976D2", "#8E24AA", "#E53935", "#0097A7", "#689F38",
+];
+
+const skinTones = [
+  "#FFDBB4", "#EAC086", "#D4A574", "#C4A072", "#DEB887",
+];
+
+interface AvatarProps {
+  gender: string;
+  index: number;
+}
+
+const TeacherAvatar = ({ gender, index }: AvatarProps) => {
+  const bgColor = bgColors[index % bgColors.length];
+  const dressColor = dressColors[index % dressColors.length];
+  const skinTone = skinTones[index % skinTones.length];
+
+  if (gender === "male") {
+    return (
+      <svg viewBox="0 0 200 200" className="w-full h-full">
+        {/* Background */}
+        <rect width="200" height="200" fill={bgColor} />
+        
+        {/* Body/Shirt */}
+        <ellipse cx="100" cy="220" rx="70" ry="60" fill={dressColor} />
+        
+        {/* Neck */}
+        <rect x="85" y="130" width="30" height="25" fill={skinTone} />
+        
+        {/* Head */}
+        <ellipse cx="100" cy="95" rx="45" ry="50" fill={skinTone} />
+        
+        {/* Hair */}
+        <ellipse cx="100" cy="60" rx="40" ry="25" fill="#2C1810" />
+        <rect x="60" y="55" width="80" height="20" fill="#2C1810" rx="5" />
+        
+        {/* Eyes */}
+        <ellipse cx="82" cy="95" rx="5" ry="4" fill="#2C1810" />
+        <ellipse cx="118" cy="95" rx="5" ry="4" fill="#2C1810" />
+        
+        {/* Eyebrows */}
+        <path d="M72 85 Q82 82, 92 85" stroke="#2C1810" strokeWidth="2" fill="none" />
+        <path d="M108 85 Q118 82, 128 85" stroke="#2C1810" strokeWidth="2" fill="none" />
+        
+        {/* Nose */}
+        <path d="M100 95 L100 110 L95 115" stroke={skinTone} strokeWidth="3" fill="none" style={{ filter: "brightness(0.85)" }} />
+        
+        {/* Smile */}
+        <path d="M85 125 Q100 135, 115 125" stroke="#B8877A" strokeWidth="2" fill="none" />
+        
+        {/* Collar */}
+        <path d="M75 155 L100 175 L125 155" stroke="white" strokeWidth="3" fill="white" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 200 200" className="w-full h-full">
+      {/* Background */}
+      <rect width="200" height="200" fill={bgColor} />
+      
+      {/* Body/Dress with Hijab extension */}
+      <ellipse cx="100" cy="220" rx="70" ry="60" fill={dressColor} />
+      
+      {/* Hijab/Scarf */}
+      <ellipse cx="100" cy="100" rx="55" ry="65" fill={dressColor} />
+      <ellipse cx="100" cy="85" rx="50" ry="50" fill={dressColor} />
+      
+      {/* Face opening */}
+      <ellipse cx="100" cy="95" rx="38" ry="42" fill={skinTone} />
+      
+      {/* Eyes */}
+      <ellipse cx="85" cy="90" rx="4" ry="3.5" fill="#2C1810" />
+      <ellipse cx="115" cy="90" rx="4" ry="3.5" fill="#2C1810" />
+      
+      {/* Eyelashes */}
+      <path d="M79 87 L81 85" stroke="#2C1810" strokeWidth="1" />
+      <path d="M83 86 L84 84" stroke="#2C1810" strokeWidth="1" />
+      <path d="M87 86 L88 84" stroke="#2C1810" strokeWidth="1" />
+      <path d="M113 86 L112 84" stroke="#2C1810" strokeWidth="1" />
+      <path d="M117 86 L116 84" stroke="#2C1810" strokeWidth="1" />
+      <path d="M121 87 L119 85" stroke="#2C1810" strokeWidth="1" />
+      
+      {/* Eyebrows */}
+      <path d="M77 82 Q85 79, 93 82" stroke="#2C1810" strokeWidth="1.5" fill="none" />
+      <path d="M107 82 Q115 79, 123 82" stroke="#2C1810" strokeWidth="1.5" fill="none" />
+      
+      {/* Nose */}
+      <ellipse cx="100" cy="102" rx="3" ry="4" fill={skinTone} style={{ filter: "brightness(0.9)" }} />
+      
+      {/* Smile */}
+      <path d="M88 115 Q100 123, 112 115" stroke="#C4877A" strokeWidth="2" fill="none" />
+      
+      {/* Lips */}
+      <ellipse cx="100" cy="117" rx="8" ry="3" fill="#D4908A" />
+    </svg>
+  );
+};
+
 const TeachersSection = () => {
   return (
     <section className="py-20 bg-background">
@@ -60,12 +167,8 @@ const TeachersSection = () => {
               className="bg-card border-none shadow-card hover:shadow-elevated transition-all duration-300 hover:-translate-y-2 group overflow-hidden"
             >
               <div className="relative">
-                <div className="aspect-square overflow-hidden bg-muted flex items-center justify-center p-4">
-                  <img
-                    src={teacher.gender === "male" ? maleAvatar : femaleAvatar}
-                    alt={teacher.name}
-                    className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-110"
-                  />
+                <div className="aspect-square overflow-hidden">
+                  <TeacherAvatar gender={teacher.gender} index={index} />
                 </div>
               </div>
               <CardContent className="p-4 text-center">
