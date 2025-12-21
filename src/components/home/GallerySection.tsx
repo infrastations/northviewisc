@@ -4,16 +4,19 @@ import classroom1 from "@/assets/classroom-1.png";
 import classroom2 from "@/assets/classroom-2.png";
 import classroom3 from "@/assets/classroom-3.png";
 import classroom4 from "@/assets/classroom-4.png";
+import classroom5 from "@/assets/classroom-5.png";
 import activity1 from "@/assets/activity-1.png";
 import activity2 from "@/assets/activity-2.png";
 import activity3 from "@/assets/activity-3.png";
 import activity4 from "@/assets/activity-4.png";
+import activity5 from "@/assets/activity-5.png";
 
 const classroomImages = [
   { src: classroom1, alt: "Classroom Activities 1" },
   { src: classroom2, alt: "Classroom Activities 2" },
   { src: classroom3, alt: "Classroom Activities 3" },
   { src: classroom4, alt: "Classroom Activities 4" },
+  { src: classroom5, alt: "Classroom Activities 5" },
 ];
 
 const activityImages = [
@@ -21,6 +24,7 @@ const activityImages = [
   { src: activity2, alt: "Co-curricular Activities 2" },
   { src: activity3, alt: "Co-curricular Activities 3" },
   { src: activity4, alt: "Co-curricular Activities 4" },
+  { src: activity5, alt: "Co-curricular Activities 5" },
 ];
 
 const GallerySection = () => {
