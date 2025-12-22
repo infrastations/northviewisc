@@ -18,6 +18,16 @@ import activity6 from "@/assets/activity-6.png";
 import activity7 from "@/assets/activity-7.png";
 import activity8 from "@/assets/activity-8.png";
 import activity9 from "@/assets/activity-9.png";
+import science1 from "@/assets/science-1.png";
+import science2 from "@/assets/science-2.png";
+import science3 from "@/assets/science-3.png";
+import science4 from "@/assets/science-4.png";
+import science5 from "@/assets/science-5.png";
+import science6 from "@/assets/science-6.png";
+import science7 from "@/assets/science-7.png";
+import science8 from "@/assets/science-8.png";
+import science9 from "@/assets/science-9.png";
+import science10 from "@/assets/science-10.png";
 
 const classroomImages = [
   { src: classroom1, alt: "Classroom Activities 1" },
@@ -43,8 +53,44 @@ const activityImages = [
   { src: activity9, alt: "Co-curricular Activities 9" },
 ];
 
+const scienceImages = [
+  { src: science1, alt: "Science Fair & Debate 1" },
+  { src: science2, alt: "Science Fair & Debate 2" },
+  { src: science3, alt: "Science Fair & Debate 3" },
+  { src: science4, alt: "Science Fair & Debate 4" },
+  { src: science5, alt: "Science Fair & Debate 5" },
+  { src: science6, alt: "Science Fair & Debate 6" },
+  { src: science7, alt: "Science Fair & Debate 7" },
+  { src: science8, alt: "Science Fair & Debate 8" },
+  { src: science9, alt: "Science Fair & Debate 9" },
+  { src: science10, alt: "Science Fair & Debate 10" },
+];
+
 const GallerySection = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
+  const ImageGrid = ({ images }: { images: { src: string; alt: string }[] }) => (
+    <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+      {images.map((image, index) => (
+        <div
+          key={index}
+          className="relative aspect-[4/3] rounded-xl overflow-hidden cursor-pointer group shadow-md"
+          onClick={() => setSelectedImage(image.src)}
+        >
+          <img
+            src={image.src}
+            alt={image.alt}
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+          />
+          <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/40 transition-colors flex items-center justify-center">
+            <span className="text-primary-foreground font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
+              View
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
 
   return (
     <section className="py-20 bg-muted/50">
@@ -64,56 +110,25 @@ const GallerySection = () => {
             ক্লাসরুম ও পাঠদান কার্যক্রম
           </h3>
           <p className="text-muted-foreground text-center mb-8">Classroom & Teaching Activities</p>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {classroomImages.map((image, index) => (
-              <div
-                key={index}
-                className="relative aspect-[4/3] rounded-xl overflow-hidden cursor-pointer group"
-                onClick={() => setSelectedImage(image.src)}
-              >
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/40 transition-colors flex items-center justify-center">
-                  <span className="text-primary-foreground font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
-                    View
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
+          <ImageGrid images={classroomImages} />
         </div>
 
         {/* Co-curricular Gallery */}
-        <div>
+        <div className="mb-16">
           <h3 className="text-2xl font-display font-semibold text-foreground mb-6 text-center font-bengali">
             সহঃশিক্ষা ও সাংস্কৃতিক কর্মসূচী
           </h3>
           <p className="text-muted-foreground text-center mb-8">Co-curricular & Cultural Activities</p>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {activityImages.map((image, index) => (
-              <div
-                key={index}
-                className="relative aspect-[4/3] rounded-xl overflow-hidden cursor-pointer group"
-                onClick={() => setSelectedImage(image.src)}
-              >
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/40 transition-colors flex items-center justify-center">
-                  <span className="text-primary-foreground font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
-                    View
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
+          <ImageGrid images={activityImages} />
+        </div>
+
+        {/* Science Fair & Debate Gallery */}
+        <div>
+          <h3 className="text-2xl font-display font-semibold text-foreground mb-6 text-center font-bengali">
+            বিজ্ঞান মেলা ও বিতর্ক প্রতিযোগিতা
+          </h3>
+          <p className="text-muted-foreground text-center mb-8">Science Fair & Debate Competition</p>
+          <ImageGrid images={scienceImages} />
         </div>
       </div>
 
