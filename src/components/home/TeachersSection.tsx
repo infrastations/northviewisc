@@ -89,7 +89,7 @@ const TeachersSection = () => {
         </div>
 
         {/* Teachers Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 md:gap-6">
           {teachers.map((teacher, index) => {
             const currentFemaleIndex = teacher.gender === "female" ? femaleCounter++ : -1;
             const image = getTeacherImage(teacher.gender, index, currentFemaleIndex);
