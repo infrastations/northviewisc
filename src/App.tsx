@@ -9,6 +9,9 @@ import ApplyNow from "./pages/ApplyNow";
 import Gallery from "./pages/Gallery";
 import Teachers from "./pages/Teachers";
 import Contact from "./pages/Contact";
+import Notices from "./pages/Notices";
+import Events from "./pages/Events";
+import News from "./pages/News";
 import SchoolSpeech from "./pages/about/SchoolSpeech";
 import ChairmanMessage from "./pages/about/ChairmanMessage";
 import ViceChairmanMessage from "./pages/about/ViceChairmanMessage";
@@ -34,6 +37,9 @@ const App = () => (
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/teachers" element={<Teachers />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/notices" element={<Notices />} />
+          <Route path="/events" element={<Events />} />
+          <Route path="/news" element={<News />} />
           <Route path="/about-us/school-speech" element={<SchoolSpeech />} />
           <Route path="/about-us/chairman-message" element={<ChairmanMessage />} />
           <Route path="/about-us/vice-chairman-message" element={<ViceChairmanMessage />} />

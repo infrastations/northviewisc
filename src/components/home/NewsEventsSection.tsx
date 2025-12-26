@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { Bell, Calendar, Newspaper, ArrowRight, Clock } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 const notices = [
@@ -10,21 +9,30 @@ const notices = [
     title: "Important: Parent-Teacher Meeting Schedule",
     description: "All parents are requested to attend the scheduled meeting to discuss academic progress.",
     date: "December 20, 2025",
-    isNew: true,
   },
   {
     id: 2,
     title: "Winter Vacation Announcement",
     description: "School will remain closed for winter vacation from December 25 to January 5.",
     date: "December 15, 2025",
-    isNew: true,
   },
   {
     id: 3,
     title: "Annual Sports Day Registration Open",
     description: "Register your children for various sports events. Last date: December 28.",
     date: "December 10, 2025",
-    isNew: false,
+  },
+  {
+    id: 4,
+    title: "Half-Yearly Examination Schedule",
+    description: "The half-yearly examinations will commence from November 25. The detailed routine is attached.",
+    date: "November 10, 2025",
+  },
+  {
+    id: 5,
+    title: "Library Book Return Reminder",
+    description: "Students are requested to return all borrowed library books before the term break starts.",
+    date: "October 25, 2025",
   },
 ];
 
@@ -34,21 +42,30 @@ const events = [
     title: "Annual Cultural Program Rehearsals",
     description: "Final rehearsals for the annual cultural program. All participants must attend.",
     date: "December 28, 2025",
-    isUpcoming: true,
   },
   {
     id: 2,
     title: "Science Fair 2024 Planning Meeting",
     description: "Planning session for the upcoming science fair. Teachers and coordinators required.",
     date: "January 5, 2026",
-    isUpcoming: false,
   },
   {
     id: 3,
     title: "National Victory Day, 2025",
     description: "Celebration of Victory Day with special programs and flag hoisting ceremony.",
     date: "December 16, 2025",
-    isUpcoming: false,
+  },
+  {
+    id: 4,
+    title: "Inter-School Debate Championship",
+    description: "Hosting the regional debate championship finals in the school auditorium.",
+    date: "November 15, 2025",
+  },
+  {
+    id: 5,
+    title: "Teachers' Day Celebration",
+    description: "A cultural event organized by students to honor the teaching faculty.",
+    date: "October 05, 2025",
   },
 ];
 
@@ -70,6 +87,18 @@ const news = [
     headline: "Community Outreach Program Successful",
     summary: "Students participated in community service activities benefiting local residents.",
     date: "December 12, 2023",
+  },
+  {
+    id: 4,
+    headline: "School Football Team Wins Regional Cup",
+    summary: "The U-16 football team defeated St. Xavier's to bring home the Regional Trophy.",
+    date: "November 02, 2025",
+  },
+  {
+    id: 5,
+    headline: "New Solar Panels Installed",
+    summary: "The school has switched to 50% renewable energy with new solar panels on the main block.",
+    date: "August 20, 2025",
   },
 ];
 
@@ -99,15 +128,12 @@ const NewsEventsSection = () => {
             </CardHeader>
             <CardContent className="p-0">
               <div className="divide-y divide-border">
-                {notices.map((notice) => (
+                {notices.slice(0, 3).map((notice) => (
                   <div key={notice.id} className="p-4 hover:bg-muted/50 transition-colors cursor-pointer group">
                     <div className="flex items-start justify-between gap-2 mb-2">
                       <h4 className="font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-2">
                         {notice.title}
                       </h4>
-                      {notice.isNew && (
-                        <Badge className="bg-destructive text-destructive-foreground text-xs shrink-0">New</Badge>
-                      )}
                     </div>
                     <p className="text-sm text-muted-foreground line-clamp-2 mb-2">{notice.description}</p>
                     <div className="flex items-center gap-1 text-xs text-muted-foreground">
@@ -118,10 +144,12 @@ const NewsEventsSection = () => {
                 ))}
               </div>
               <div className="p-4 border-t border-border">
-                <Button variant="ghost" className="w-full text-primary hover:text-primary hover:bg-primary/10 group">
-                  View All Notices
-                  <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </Button>
+                <Link to="/notices">
+                  <Button variant="ghost" className="w-full text-primary hover:text-primary hover:bg-primary/10 group">
+                    View All Notices
+                    <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </Button>
+                </Link>
               </div>
             </CardContent>
           </Card>
@@ -138,15 +166,12 @@ const NewsEventsSection = () => {
             </CardHeader>
             <CardContent className="p-0">
               <div className="divide-y divide-border">
-                {events.map((event) => (
+                {events.slice(0, 3).map((event) => (
                   <div key={event.id} className="p-4 hover:bg-muted/50 transition-colors cursor-pointer group">
                     <div className="flex items-start justify-between gap-2 mb-2">
                       <h4 className="font-semibold text-foreground group-hover:text-forest transition-colors line-clamp-2">
                         {event.title}
                       </h4>
-                      {event.isUpcoming && (
-                        <Badge className="bg-secondary text-secondary-foreground text-xs shrink-0">Very Soon</Badge>
-                      )}
                     </div>
                     <p className="text-sm text-muted-foreground line-clamp-2 mb-2">{event.description}</p>
                     <div className="flex items-center gap-1 text-xs text-muted-foreground">
@@ -157,10 +182,12 @@ const NewsEventsSection = () => {
                 ))}
               </div>
               <div className="p-4 border-t border-border">
-                <Button variant="ghost" className="w-full text-forest hover:text-forest hover:bg-forest/10 group">
-                  View All Events
-                  <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </Button>
+                <Link to="/events">
+                  <Button variant="ghost" className="w-full text-forest hover:text-forest hover:bg-forest/10 group">
+                    View All Events
+                    <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </Button>
+                </Link>
               </div>
             </CardContent>
           </Card>
@@ -177,7 +204,7 @@ const NewsEventsSection = () => {
             </CardHeader>
             <CardContent className="p-0">
               <div className="divide-y divide-border">
-                {news.map((item) => (
+                {news.slice(0, 3).map((item) => (
                   <div key={item.id} className="p-4 hover:bg-muted/50 transition-colors cursor-pointer group">
                     <h4 className="font-semibold text-foreground group-hover:text-secondary transition-colors line-clamp-2 mb-2">
                       {item.headline}
@@ -191,10 +218,12 @@ const NewsEventsSection = () => {
                 ))}
               </div>
               <div className="p-4 border-t border-border">
-                <Button variant="ghost" className="w-full text-gold-dark hover:text-gold-dark hover:bg-secondary/20 group">
-                  View All News
-                  <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </Button>
+                <Link to="/news">
+                  <Button variant="ghost" className="w-full text-gold-dark hover:text-gold-dark hover:bg-secondary/20 group">
+                    View All News
+                    <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </Button>
+                </Link>
               </div>
             </CardContent>
           </Card>
