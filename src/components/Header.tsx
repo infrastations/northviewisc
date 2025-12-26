@@ -9,6 +9,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import logo from "@/assets/logo.png";
+import { facilitiesLinks } from "@/data/facilitiesData";
 
 const aboutUsLinks = [
   { title: "Your School Speech", path: "/about-us/school-speech" },
@@ -35,6 +36,7 @@ const Header = () => {
   }, []);
 
   const isActive = (path: string) => location.pathname === path;
+  const isActivePrefix = (prefix: string) => location.pathname.startsWith(prefix);
 
   return (
     <>
@@ -97,13 +99,45 @@ const Header = () => {
               {/* About Us Dropdown */}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <button className="flex items-center gap-1 px-4 py-2 rounded-lg font-medium text-foreground hover:text-primary hover:bg-primary/5 transition-colors">
+                  <button className={`flex items-center gap-1 px-4 py-2 rounded-lg font-medium transition-colors ${
+                    isActivePrefix("/about-us")
+                      ? "text-primary bg-primary/10"
+                      : "text-foreground hover:text-primary hover:bg-primary/5"
+                  }`}>
                     About Us
                     <ChevronDown className="w-4 h-4" />
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" className="w-64 bg-card border-border">
                   {aboutUsLinks.map((link) => (
+                    <DropdownMenuItem key={link.path} asChild>
+                      <Link
+                        to={link.path}
+                        className={`w-full cursor-pointer ${
+                          isActive(link.path) ? "text-primary bg-primary/10" : ""
+                        }`}
+                      >
+                        {link.title}
+                      </Link>
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+
+              {/* Facilities Dropdown */}
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button className={`flex items-center gap-1 px-4 py-2 rounded-lg font-medium transition-colors ${
+                    isActivePrefix("/facilities")
+                      ? "text-primary bg-primary/10"
+                      : "text-foreground hover:text-primary hover:bg-primary/5"
+                  }`}>
+                    Facilities
+                    <ChevronDown className="w-4 h-4" />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="w-64 bg-card border-border max-h-80 overflow-y-auto">
+                  {facilitiesLinks.map((link) => (
                     <DropdownMenuItem key={link.path} asChild>
                       <Link
                         to={link.path}
@@ -173,7 +207,7 @@ const Header = () => {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden bg-card border-t border-border animate-fade-in">
+          <div className="lg:hidden bg-card border-t border-border animate-fade-in max-h-[80vh] overflow-y-auto">
             <nav className="container mx-auto px-4 py-4 space-y-2">
               <Link
                 to="/"
@@ -187,6 +221,22 @@ const Header = () => {
                 <span className="text-sm font-semibold text-muted-foreground">About Us</span>
                 <div className="mt-2 space-y-1 pl-2">
                   {aboutUsLinks.map((link) => (
+                    <Link
+                      key={link.path}
+                      to={link.path}
+                      className="block px-3 py-2 rounded-lg text-sm text-foreground hover:bg-primary/5"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      {link.title}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div className="px-4 py-2">
+                <span className="text-sm font-semibold text-muted-foreground">Facilities</span>
+                <div className="mt-2 space-y-1 pl-2">
+                  {facilitiesLinks.map((link) => (
                     <Link
                       key={link.path}
                       to={link.path}

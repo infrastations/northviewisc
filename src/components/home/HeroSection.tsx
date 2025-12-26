@@ -1,18 +1,48 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen, GraduationCap, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
+import heroBg1 from "@/assets/hero-bg-1.png";
+import heroBg2 from "@/assets/hero-bg-2.png";
+import heroBg3 from "@/assets/hero-bg-3.png";
+import heroBg4 from "@/assets/hero-bg-4.png";
+import heroBg5 from "@/assets/hero-bg-5.png";
+
+const heroImages = [heroBg1, heroBg2, heroBg3, heroBg4, heroBg5];
+
 const HeroSection = () => {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % heroImages.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
-    <section className="relative min-h-[85vh] flex items-center gradient-maroon overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-secondary rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-secondary rounded-full blur-3xl"></div>
-      </div>
+    <section className="relative min-h-[85vh] flex items-center overflow-hidden">
+      {/* Background Images Slideshow */}
+      {heroImages.map((img, index) => (
+        <div
+          key={index}
+          className={`absolute inset-0 transition-opacity duration-1000 ${
+            index === currentImageIndex ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          <img
+            src={img}
+            alt={`School life ${index + 1}`}
+            className="w-full h-full object-cover"
+          />
+          {/* Dark overlay for better text readability */}
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/75 to-primary/60" />
+        </div>
+      ))}
 
       {/* Decorative Elements */}
-      <div className="absolute inset-0 overflow-hidden">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/3 right-1/3 w-3 h-3 bg-secondary/50 rounded-full opacity-30"></div>
         <div className="absolute bottom-1/4 left-1/3 w-2 h-2 bg-secondary rounded-full opacity-30"></div>
       </div>
@@ -21,7 +51,7 @@ const HeroSection = () => {
         <div className="max-w-4xl mx-auto text-center">
           {/* Badge */}
           <div className="inline-flex items-center gap-2 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-full px-4 py-2 mb-8 animate-fade-up">
-            <span className="w-2 h-2 bg-secondary rounded-full animate-pulse"></span>
+            <span className="w-2 h-2 bg-secondary rounded-full"></span>
             <span className="text-primary-foreground text-sm font-medium">Established 2019 • EMIS: 310079025</span>
           </div>
 
@@ -74,6 +104,22 @@ const HeroSection = () => {
               <p className="text-3xl font-bold text-primary-foreground">10</p>
               <p className="text-primary-foreground/70 text-sm">Classes</p>
             </div>
+          </div>
+
+          {/* Image Indicators */}
+          <div className="flex justify-center gap-2 mt-8">
+            {heroImages.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentImageIndex(index)}
+                className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                  index === currentImageIndex
+                    ? "bg-secondary w-8"
+                    : "bg-primary-foreground/40 hover:bg-primary-foreground/60"
+                }`}
+                aria-label={`Go to slide ${index + 1}`}
+              />
+            ))}
           </div>
         </div>
       </div>
