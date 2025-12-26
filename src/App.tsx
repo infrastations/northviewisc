@@ -12,6 +12,7 @@ import Contact from "./pages/Contact";
 import Notices from "./pages/Notices";
 import Events from "./pages/Events";
 import News from "./pages/News";
+import FacilityPage from "./pages/FacilityPage";
 import SchoolSpeech from "./pages/about/SchoolSpeech";
 import ChairmanMessage from "./pages/about/ChairmanMessage";
 import ViceChairmanMessage from "./pages/about/ViceChairmanMessage";
@@ -40,6 +41,7 @@ const App = () => (
           <Route path="/notices" element={<Notices />} />
           <Route path="/events" element={<Events />} />
           <Route path="/news" element={<News />} />
+          <Route path="/facilities/:slug" element={<FacilityPage />} />
           <Route path="/about-us/school-speech" element={<SchoolSpeech />} />
           <Route path="/about-us/chairman-message" element={<ChairmanMessage />} />
           <Route path="/about-us/vice-chairman-message" element={<ViceChairmanMessage />} />
