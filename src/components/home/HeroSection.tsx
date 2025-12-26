@@ -13,9 +13,8 @@ const HeroSection = () => {
 
       {/* Decorative Elements */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 right-1/4 w-2 h-2 bg-secondary rounded-full animate-pulse"></div>
-        <div className="absolute top-1/3 right-1/3 w-3 h-3 bg-secondary/50 rounded-full animate-pulse" style={{ animationDelay: "0.5s" }}></div>
-        <div className="absolute bottom-1/4 left-1/3 w-2 h-2 bg-secondary rounded-full animate-pulse" style={{ animationDelay: "1s" }}></div>
+        <div className="absolute top-1/3 right-1/3 w-3 h-3 bg-secondary/50 rounded-full opacity-30"></div>
+        <div className="absolute bottom-1/4 left-1/3 w-2 h-2 bg-secondary rounded-full opacity-30"></div>
       </div>
 
       <div className="container mx-auto px-4 py-20 relative z-10">
