@@ -9,6 +9,9 @@ import classroom6 from "@/assets/classroom-6.png";
 import classroom7 from "@/assets/classroom-7.png";
 import classroom8 from "@/assets/classroom-8.png";
 import classroom9 from "@/assets/classroom-9.png";
+import classroom10 from "@/assets/classroom-10.png";
+import classroom11 from "@/assets/classroom-11.png";
+import classroom12 from "@/assets/classroom-12.png";
 import activity1 from "@/assets/activity-1.png";
 import activity2 from "@/assets/activity-2.png";
 import activity3 from "@/assets/activity-3.png";
@@ -18,6 +21,9 @@ import activity6 from "@/assets/activity-6.png";
 import activity7 from "@/assets/activity-7.png";
 import activity8 from "@/assets/activity-8.png";
 import activity9 from "@/assets/activity-9.png";
+import activity10 from "@/assets/activity-10.png";
+import activity11 from "@/assets/activity-11.png";
+import activity12 from "@/assets/activity-12.png";
 import science1 from "@/assets/science-1.png";
 import science2 from "@/assets/science-2.png";
 import science3 from "@/assets/science-3.png";
@@ -28,6 +34,10 @@ import science7 from "@/assets/science-7.png";
 import science8 from "@/assets/science-8.png";
 import science9 from "@/assets/science-9.png";
 import science10 from "@/assets/science-10.png";
+import sports1 from "@/assets/sports-1.png";
+import sports2 from "@/assets/sports-2.png";
+import sports3 from "@/assets/sports-3.png";
+import sports4 from "@/assets/sports-4.png";
 
 const classroomImages = [
   { src: classroom1, alt: "Classroom Activities 1" },
@@ -39,6 +49,9 @@ const classroomImages = [
   { src: classroom7, alt: "Classroom Activities 7" },
   { src: classroom8, alt: "Classroom Activities 8" },
   { src: classroom9, alt: "Classroom Activities 9" },
+  { src: classroom10, alt: "Classroom Activities 10" },
+  { src: classroom11, alt: "Classroom Activities 11" },
+  { src: classroom12, alt: "Classroom Activities 12" },
 ];
 
 const activityImages = [
@@ -51,6 +64,9 @@ const activityImages = [
   { src: activity7, alt: "Co-curricular Activities 7" },
   { src: activity8, alt: "Co-curricular Activities 8" },
   { src: activity9, alt: "Co-curricular Activities 9" },
+  { src: activity10, alt: "Co-curricular Activities 10" },
+  { src: activity11, alt: "Co-curricular Activities 11" },
+  { src: activity12, alt: "Co-curricular Activities 12" },
 ];
 
 const scienceImages = [
@@ -64,6 +80,13 @@ const scienceImages = [
   { src: science8, alt: "Science Fair & Debate 8" },
   { src: science9, alt: "Science Fair & Debate 9" },
   { src: science10, alt: "Science Fair & Debate 10" },
+];
+
+const sportsImages = [
+  { src: sports1, alt: "Sports & Parents Meeting 1" },
+  { src: sports2, alt: "Sports & Parents Meeting 2" },
+  { src: sports3, alt: "Sports & Parents Meeting 3" },
+  { src: sports4, alt: "Sports & Parents Meeting 4" },
 ];
 
 const GallerySection = () => {
@@ -123,31 +146,40 @@ const GallerySection = () => {
         </div>
 
         {/* Science Fair & Debate Gallery */}
-        <div>
+        <div className="mb-16">
           <h3 className="text-2xl font-display font-semibold text-foreground mb-6 text-center font-bengali">
             বিজ্ঞান মেলা ও বিতর্ক প্রতিযোগিতা
           </h3>
           <p className="text-muted-foreground text-center mb-8">Science Fair & Debate Competition</p>
           <ImageGrid images={scienceImages} />
         </div>
+
+        {/* Sports, Parents Meeting & Others Gallery */}
+        <div>
+          <h3 className="text-2xl font-display font-semibold text-foreground mb-6 text-center font-bengali">
+            খেলাধুলা, অভিভাবক মিটিং ও অন্যান্য
+          </h3>
+          <p className="text-muted-foreground text-center mb-8">Sports, Parents Meeting & Others</p>
+          <ImageGrid images={sportsImages} />
+        </div>
       </div>
 
-      {/* Lightbox */}
+      {/* Lightbox - Large Size */}
       {selectedImage && (
         <div
           className="fixed inset-0 bg-foreground/90 z-50 flex items-center justify-center p-4 animate-fade-in"
           onClick={() => setSelectedImage(null)}
         >
           <button
-            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-primary-foreground/20 flex items-center justify-center text-primary-foreground hover:bg-primary-foreground/30 transition-colors"
+            className="absolute top-4 right-4 w-12 h-12 rounded-full bg-primary-foreground/20 flex items-center justify-center text-primary-foreground hover:bg-primary-foreground/30 transition-colors"
             onClick={() => setSelectedImage(null)}
           >
-            <X className="w-6 h-6" />
+            <X className="w-8 h-8" />
           </button>
           <img
             src={selectedImage}
             alt="Full view"
-            className="max-w-full max-h-[90vh] rounded-lg object-contain"
+            className="w-full max-w-5xl max-h-[85vh] rounded-lg object-contain"
             onClick={(e) => e.stopPropagation()}
           />
         </div>

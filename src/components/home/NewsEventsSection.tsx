@@ -128,7 +128,7 @@ const NewsEventsSection = () => {
             </CardHeader>
             <CardContent className="p-0">
               <div className="divide-y divide-border">
-                {notices.slice(0, 3).map((notice) => (
+                {notices.slice(0, 5).map((notice) => (
                   <div key={notice.id} className="p-4 hover:bg-muted/50 transition-colors cursor-pointer group">
                     <div className="flex items-start justify-between gap-2 mb-2">
                       <h4 className="font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-2">
@@ -166,7 +166,7 @@ const NewsEventsSection = () => {
             </CardHeader>
             <CardContent className="p-0">
               <div className="divide-y divide-border">
-                {events.slice(0, 3).map((event) => (
+                {events.slice(0, 5).map((event) => (
                   <div key={event.id} className="p-4 hover:bg-muted/50 transition-colors cursor-pointer group">
                     <div className="flex items-start justify-between gap-2 mb-2">
                       <h4 className="font-semibold text-foreground group-hover:text-forest transition-colors line-clamp-2">
@@ -204,7 +204,7 @@ const NewsEventsSection = () => {
             </CardHeader>
             <CardContent className="p-0">
               <div className="divide-y divide-border">
-                {news.slice(0, 3).map((item) => (
+                {news.slice(0, 5).map((item) => (
                   <div key={item.id} className="p-4 hover:bg-muted/50 transition-colors cursor-pointer group">
                     <h4 className="font-semibold text-foreground group-hover:text-secondary transition-colors line-clamp-2 mb-2">
                       {item.headline}
