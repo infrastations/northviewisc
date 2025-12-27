@@ -217,6 +217,8 @@ const Header = () => {
                   ))}
                 </DropdownMenuContent>
               </DropdownMenu>
+
+              <Link
                 to="/contact"
                 className={`px-4 py-2 rounded-lg font-medium transition-colors ${
                   isActive("/contact")
