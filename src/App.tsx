@@ -21,6 +21,8 @@ import PrincipalMessage from "./pages/about/PrincipalMessage";
 import VicePrincipalMessage from "./pages/about/VicePrincipalMessage";
 import Awards from "./pages/about/Awards";
 import WhyStudy from "./pages/about/WhyStudy";
+import AcademicResult from "./pages/results/AcademicResult";
+import ResultStatistics from "./pages/results/ResultStatistics";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -50,6 +52,8 @@ const App = () => (
           <Route path="/about-us/vice-principal-message" element={<VicePrincipalMessage />} />
           <Route path="/about-us/awards" element={<Awards />} />
           <Route path="/about-us/why-study" element={<WhyStudy />} />
+          <Route path="/results/academic" element={<AcademicResult />} />
+          <Route path="/results/statistics" element={<ResultStatistics />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

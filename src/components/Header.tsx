@@ -22,6 +22,12 @@ const aboutUsLinks = [
   { title: "Why Study Your School", path: "/about-us/why-study" },
 ];
 
+const resultLinks = [
+  { title: "Board Result", path: "http://www.educationboardresults.gov.bd/", external: true },
+  { title: "Academic Result", path: "/results/academic" },
+  { title: "Result Statistics", path: "/results/statistics" },
+];
+
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -183,7 +189,34 @@ const Header = () => {
                 Gallery
               </Link>
 
-              <Link
+              {/* Result Dropdown */}
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button className={`flex items-center gap-1 px-4 py-2 rounded-lg font-medium transition-colors ${
+                    isActivePrefix("/results")
+                      ? "text-primary bg-primary/10"
+                      : "text-foreground hover:text-primary hover:bg-primary/5"
+                  }`}>
+                    Result
+                    <ChevronDown className="w-4 h-4" />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="w-56 bg-card border-border">
+                  {resultLinks.map((link) => (
+                    <DropdownMenuItem key={link.path} asChild>
+                      {link.external ? (
+                        <a href={link.path} target="_blank" rel="noopener noreferrer" className="w-full cursor-pointer">
+                          {link.title}
+                        </a>
+                      ) : (
+                        <Link to={link.path} className={`w-full cursor-pointer ${isActive(link.path) ? "text-primary bg-primary/10" : ""}`}>
+                          {link.title}
+                        </Link>
+                      )}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
                 to="/contact"
                 className={`px-4 py-2 rounded-lg font-medium transition-colors ${
                   isActive("/contact")
