@@ -40,6 +40,15 @@ const Header = () => {
 
   return (
     <>
+      {/* School Code Bar */}
+      <div className="bg-secondary text-secondary-foreground py-1.5 text-sm hidden md:block">
+        <div className="container mx-auto px-4 flex justify-center items-center">
+          <span className="font-semibold">
+            SCHOOL CODE: 421106 <span className="mx-2">•</span> EMIS: 310079025
+          </span>
+        </div>
+      </div>
+
       {/* Top Bar */}
       <div className="bg-primary text-primary-foreground py-2 text-sm hidden md:block">
         <div className="container mx-auto px-4 flex justify-between items-center">
