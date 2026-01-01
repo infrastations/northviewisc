@@ -1,6 +1,12 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { FileText, ArrowLeft, BookOpen, LayoutGrid, List } from "lucide-react";
+
+// Helper function to convert numbers to Bangla numerals
+const toBanglaNumber = (num: number): string => {
+  const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+  return num.toString().split('').map(digit => banglaDigits[parseInt(digit)] || digit).join('');
+};
 import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -60,7 +66,7 @@ const DigitalContent = () => {
               {classData.classNameBangla} শ্রেণির পাঠ্যপুস্তক
             </p>
             <p className="text-primary-foreground/80 text-lg">
-              মোট পাঠ্যপুস্তক: {classData.subjects.length}টি
+              মোট পাঠ্যপুস্তক: {toBanglaNumber(classData.subjects.length)}টি
             </p>
           </div>
         </div>
