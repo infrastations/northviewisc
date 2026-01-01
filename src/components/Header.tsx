@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import logo from "@/assets/logo.png";
 import { facilitiesLinks } from "@/data/facilitiesData";
+import { digitalContentLinks } from "@/data/curriculumData";
 
 const aboutUsLinks = [
   { title: "Your School Speech", path: "/about-us/school-speech" },
@@ -125,6 +126,34 @@ const Header = () => {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" className="w-64 bg-card border-border">
                   {aboutUsLinks.map((link) => (
+                    <DropdownMenuItem key={link.path} asChild>
+                      <Link
+                        to={link.path}
+                        className={`w-full cursor-pointer ${
+                          isActive(link.path) ? "text-primary bg-primary/10" : ""
+                        }`}
+                      >
+                        {link.title}
+                      </Link>
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+
+              {/* Digital Content Dropdown */}
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button className={`flex items-center gap-1 px-4 py-2 rounded-lg font-medium transition-colors ${
+                    isActivePrefix("/digital-content")
+                      ? "text-primary bg-primary/10"
+                      : "text-foreground hover:text-primary hover:bg-primary/5"
+                  }`}>
+                    Digital Content
+                    <ChevronDown className="w-4 h-4" />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="w-56 bg-card border-border">
+                  {digitalContentLinks.map((link) => (
                     <DropdownMenuItem key={link.path} asChild>
                       <Link
                         to={link.path}
@@ -278,6 +307,22 @@ const Header = () => {
               </div>
 
               <div className="px-4 py-2">
+                <span className="text-sm font-semibold text-muted-foreground">Digital Content</span>
+                <div className="mt-2 space-y-1 pl-2">
+                  {digitalContentLinks.map((link) => (
+                    <Link
+                      key={link.path}
+                      to={link.path}
+                      className="block px-3 py-2 rounded-lg text-sm text-foreground hover:bg-primary/5"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      {link.title}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div className="px-4 py-2">
                 <span className="text-sm font-semibold text-muted-foreground">Facilities</span>
                 <div className="mt-2 space-y-1 pl-2">
                   {facilitiesLinks.map((link) => (
@@ -308,6 +353,35 @@ const Header = () => {
               >
                 Gallery
               </Link>
+
+              <div className="px-4 py-2">
+                <span className="text-sm font-semibold text-muted-foreground">Result</span>
+                <div className="mt-2 space-y-1 pl-2">
+                  {resultLinks.map((link) => (
+                    link.external ? (
+                      <a
+                        key={link.path}
+                        href={link.path}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block px-3 py-2 rounded-lg text-sm text-foreground hover:bg-primary/5"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        {link.title}
+                      </a>
+                    ) : (
+                      <Link
+                        key={link.path}
+                        to={link.path}
+                        className="block px-3 py-2 rounded-lg text-sm text-foreground hover:bg-primary/5"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        {link.title}
+                      </Link>
+                    )
+                  ))}
+                </div>
+              </div>
 
               <Link
                 to="/contact"
