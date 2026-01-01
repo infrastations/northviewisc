@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, GraduationCap, Users } from "lucide-react";
+import { ArrowRight, BookOpen, GraduationCap, Users, Phone, Mail, MapPin, Facebook, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 import heroBg1 from "@/assets/hero-bg-1.png";
@@ -9,7 +9,8 @@ import heroBg3 from "@/assets/hero-bg-3.png";
 import heroBg4 from "@/assets/hero-bg-4.png";
 import heroBg5 from "@/assets/hero-bg-5.png";
 
-const heroImages = [heroBg1, heroBg2, heroBg3, heroBg4, heroBg5];
+// Reordered: 2nd image first, then others, with 1st image at the end
+const heroImages = [heroBg2, heroBg3, heroBg4, heroBg5, heroBg1];
 
 const HeroSection = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -49,10 +50,10 @@ const HeroSection = () => {
 
       <div className="container mx-auto px-4 py-20 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
-          {/* Badge */}
+          {/* Badge - Updated with School Code */}
           <div className="inline-flex items-center gap-2 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-full px-4 py-2 mb-8 animate-fade-up">
             <span className="w-2 h-2 bg-secondary rounded-full"></span>
-            <span className="text-primary-foreground text-sm font-medium">Established 2019 • EMIS: 310079025</span>
+            <span className="text-primary-foreground text-sm font-medium">School Code: 421106 • EMIS: 310079025</span>
           </div>
 
           {/* Main Heading */}
@@ -120,6 +121,54 @@ const HeroSection = () => {
                 aria-label={`Go to slide ${index + 1}`}
               />
             ))}
+          </div>
+
+          {/* Contact Info Bar at Bottom */}
+          <div className="mt-12 animate-fade-up stagger-5">
+            <div className="flex flex-wrap justify-center items-center gap-4 md:gap-6">
+              <a 
+                href="tel:+8801758158170" 
+                className="flex items-center gap-2 px-4 py-2 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-full hover:bg-primary-foreground/20 transition-all group"
+              >
+                <Phone className="w-4 h-4 text-secondary" />
+                <span className="text-primary-foreground text-sm">+8801758-158170</span>
+              </a>
+              
+              <a 
+                href="mailto:northviewisc2019@gmail.com" 
+                className="flex items-center gap-2 px-4 py-2 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-full hover:bg-primary-foreground/20 transition-all group"
+              >
+                <Mail className="w-4 h-4 text-secondary" />
+                <span className="text-primary-foreground text-sm hidden sm:inline">northviewisc2019@gmail.com</span>
+                <span className="text-primary-foreground text-sm sm:hidden">Email Us</span>
+              </a>
+
+              <div className="flex items-center gap-2 px-4 py-2 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-full">
+                <Calendar className="w-4 h-4 text-secondary" />
+                <span className="text-primary-foreground text-sm">Est. 2019</span>
+              </div>
+
+              <a 
+                href="https://www.facebook.com/Northvcsc" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-full hover:bg-primary-foreground/20 transition-all group"
+              >
+                <Facebook className="w-4 h-4 text-secondary" />
+                <span className="text-primary-foreground text-sm">Facebook</span>
+              </a>
+
+              <a 
+                href="https://maps.google.com/?q=Bottola,Khilkhet,Dhaka-1229" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-full hover:bg-primary-foreground/20 transition-all group"
+              >
+                <MapPin className="w-4 h-4 text-secondary" />
+                <span className="text-primary-foreground text-sm hidden sm:inline">Bottola, Khilkhet, Dhaka</span>
+                <span className="text-primary-foreground text-sm sm:hidden">Location</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
