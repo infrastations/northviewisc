@@ -145,7 +145,7 @@ const HeroSection = () => {
 
               <div className="flex items-center gap-2 px-4 py-2 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-full">
                 <Calendar className="w-4 h-4 text-secondary" />
-                <span className="text-primary-foreground text-sm">Est. 2019</span>
+                <span className="text-primary-foreground text-sm">Established 2019</span>
               </div>
 
               <a 

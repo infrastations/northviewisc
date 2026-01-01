@@ -47,45 +47,6 @@ const Header = () => {
 
   return (
     <>
-      {/* School Code Bar */}
-      <div className="bg-secondary text-secondary-foreground py-1.5 text-sm hidden md:block">
-        <div className="container mx-auto px-4 flex justify-center items-center">
-          <span className="font-semibold">
-            SCHOOL CODE: 421106 <span className="mx-2">•</span> EMIS: 310079025
-          </span>
-        </div>
-      </div>
-
-      {/* Top Bar */}
-      <div className="bg-primary text-primary-foreground py-2 text-sm hidden md:block">
-        <div className="container mx-auto px-4 flex justify-between items-center">
-          <div className="flex items-center gap-6">
-            <span className="flex items-center gap-2">
-              <Phone className="w-4 h-4" />
-              +8801758-158170
-            </span>
-            <span className="flex items-center gap-2">
-              <Mail className="w-4 h-4" />
-              northviewisc2019@gmail.com
-            </span>
-          </div>
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-2">
-              <MapPin className="w-4 h-4" />
-              Bottola, Khilkhet, Dhaka-1229
-            </span>
-            <a
-              href="https://www.facebook.com/Northvcsc"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-secondary transition-colors"
-            >
-              <Facebook className="w-4 h-4" />
-            </a>
-          </div>
-        </div>
-      </div>
-
       {/* Main Header */}
       <header
         className={`sticky top-0 z-50 transition-all duration-300 ${
