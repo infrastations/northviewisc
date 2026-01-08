@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { FileText, ArrowLeft, BookOpen, LayoutGrid, List } from "lucide-react";
 
@@ -23,6 +23,10 @@ import { curriculumData, digitalContentLinks } from "@/data/curriculumData";
 const DigitalContent = () => {
   const { slug } = useParams<{ slug: string }>();
   const [viewMode, setViewMode] = useState<"table" | "card">("table");
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [slug]);
 
   const classData = curriculumData.find((c) => c.slug === slug);
 

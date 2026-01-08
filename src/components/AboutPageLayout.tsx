@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { ReactNode, useEffect } from "react";
 import Layout from "@/components/Layout";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
@@ -11,6 +11,10 @@ interface AboutPageLayoutProps {
 }
 
 const AboutPageLayout = ({ title, bengaliTitle, children }: AboutPageLayoutProps) => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <Layout>
       {/* Page Header */}
