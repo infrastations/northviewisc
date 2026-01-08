@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Bell, Clock, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
@@ -7,6 +8,11 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { allNotices } from "@/data/newsEventsData";
 
 const Notices = () => {
+  // Scroll to top on page load
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <Layout>
       <section className="py-20 bg-muted/30">
@@ -16,7 +22,7 @@ const Notices = () => {
             <Link to="/">
               <Button variant="ghost" className="text-muted-foreground hover:text-foreground">
                 <ArrowLeft className="mr-2 w-4 h-4" />
-                Back to Home
+                হোমে ফিরে যান
               </Button>
             </Link>
           </div>
@@ -28,10 +34,10 @@ const Notices = () => {
                 <div className="w-14 h-14 bg-destructive-foreground/20 rounded-xl flex items-center justify-center">
                   <Bell className="w-7 h-7" />
                 </div>
-                Notice Board
+                নোটিশ বোর্ড
               </CardTitle>
               <p className="text-destructive-foreground/80 mt-2 text-lg">
-                Important announcements and updates from the school administration
+                বিদ্যালয় প্রশাসনের গুরুত্বপূর্ণ বিজ্ঞপ্তি এবং আপডেটসমূহ
               </p>
             </CardHeader>
           </Card>
@@ -43,10 +49,10 @@ const Notices = () => {
                 <Table>
                   <TableHeader>
                     <TableRow className="bg-destructive/10 hover:bg-destructive/10">
-                      <TableHead className="text-destructive font-semibold w-16">#</TableHead>
-                      <TableHead className="text-destructive font-semibold">Title</TableHead>
-                      <TableHead className="text-destructive font-semibold hidden md:table-cell">Description</TableHead>
-                      <TableHead className="text-destructive font-semibold w-40">Date</TableHead>
+                      <TableHead className="text-destructive font-semibold w-16">ক্রমিক</TableHead>
+                      <TableHead className="text-destructive font-semibold">শিরোনাম</TableHead>
+                      <TableHead className="text-destructive font-semibold hidden md:table-cell">বিবরণ</TableHead>
+                      <TableHead className="text-destructive font-semibold w-40">তারিখ</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>

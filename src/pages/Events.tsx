@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Calendar, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
@@ -7,6 +8,11 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { allEvents } from "@/data/newsEventsData";
 
 const Events = () => {
+  // Scroll to top on page load
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <Layout>
       <section className="py-20 bg-muted/30">
@@ -16,7 +22,7 @@ const Events = () => {
             <Link to="/">
               <Button variant="ghost" className="text-muted-foreground hover:text-foreground">
                 <ArrowLeft className="mr-2 w-4 h-4" />
-                Back to Home
+                হোমে ফিরে যান
               </Button>
             </Link>
           </div>
@@ -28,10 +34,10 @@ const Events = () => {
                 <div className="w-14 h-14 bg-primary-foreground/20 rounded-xl flex items-center justify-center">
                   <Calendar className="w-7 h-7" />
                 </div>
-                School Events
+                সর্বশেষ ইভেন্ট
               </CardTitle>
               <p className="text-primary-foreground/80 mt-2 text-lg">
-                Upcoming and past events organized by our school community
+                আমাদের বিদ্যালয় সম্প্রদায়ের আয়োজিত আসন্ন এবং অতীত অনুষ্ঠানসমূহ
               </p>
             </CardHeader>
           </Card>
@@ -43,10 +49,10 @@ const Events = () => {
                 <Table>
                   <TableHeader>
                     <TableRow className="bg-forest/10 hover:bg-forest/10">
-                      <TableHead className="text-forest font-semibold w-16">#</TableHead>
-                      <TableHead className="text-forest font-semibold">Event Title</TableHead>
-                      <TableHead className="text-forest font-semibold hidden md:table-cell">Description</TableHead>
-                      <TableHead className="text-forest font-semibold w-40">Date</TableHead>
+                      <TableHead className="text-forest font-semibold w-16">ক্রমিক</TableHead>
+                      <TableHead className="text-forest font-semibold">ইভেন্ট শিরোনাম</TableHead>
+                      <TableHead className="text-forest font-semibold hidden md:table-cell">বিবরণ</TableHead>
+                      <TableHead className="text-forest font-semibold w-40">তারিখ</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
