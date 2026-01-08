@@ -8,9 +8,15 @@ import heroBg2 from "@/assets/hero-bg-2.png";
 import heroBg3 from "@/assets/hero-bg-3.png";
 import heroBg4 from "@/assets/hero-bg-4.png";
 import heroBg5 from "@/assets/hero-bg-5.png";
+import heroBg6 from "@/assets/hero-bg-6.png";
+import heroBg7 from "@/assets/hero-bg-7.png";
+import heroBg8 from "@/assets/hero-bg-8.png";
+import heroBg9 from "@/assets/hero-bg-9.png";
+import heroBg10 from "@/assets/hero-bg-10.png";
+import heroBg11 from "@/assets/hero-bg-11.png";
 
-// Reordered: 2nd image first, then others, with 1st image at the end
-const heroImages = [heroBg2, heroBg3, heroBg4, heroBg5, heroBg1];
+// Reordered: 2nd image first, then others, with 1st image at the end, plus new images
+const heroImages = [heroBg2, heroBg3, heroBg4, heroBg5, heroBg6, heroBg7, heroBg8, heroBg9, heroBg10, heroBg11, heroBg1];
 
 const HeroSection = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -57,10 +63,15 @@ const HeroSection = () => {
           </div>
 
           {/* Main Heading */}
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-primary-foreground mb-6 animate-fade-up stagger-1">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-primary-foreground mb-4 animate-fade-up stagger-1">
             Northview International
             <span className="block text-secondary mt-2">School & College</span>
           </h1>
+
+          {/* School Code & EMIS under name */}
+          <p className="text-primary-foreground/90 text-base md:text-lg font-medium mb-6 animate-fade-up stagger-2">
+            স্কুল কোড: ৪২১১০৬ • EMIS: ৩১০০৭৯০২৫
+          </p>
 
           {/* Subheading */}
           <p className="text-lg text-primary-foreground/80 max-w-2xl mx-auto mb-10 animate-fade-up stagger-2">
@@ -123,9 +134,28 @@ const HeroSection = () => {
             ))}
           </div>
 
-          {/* Contact Info Bar at Bottom */}
-          <div className="mt-12 animate-fade-up stagger-5">
-            <div className="flex flex-wrap justify-center items-center gap-4 md:gap-6">
+          {/* Contact Info Bar at Bottom - Two Rows */}
+          <div className="mt-12 animate-fade-up stagger-5 space-y-4">
+            {/* First Row: Established & Location */}
+            <div className="flex flex-wrap justify-center items-center gap-4">
+              <div className="flex items-center gap-2 px-4 py-2 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-full">
+                <Calendar className="w-4 h-4 text-secondary" />
+                <span className="text-primary-foreground text-sm">Established 2019</span>
+              </div>
+
+              <a 
+                href="https://maps.google.com/?q=Bottola,Khilkhet,Dhaka-1229" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-full hover:bg-primary-foreground/20 transition-all group"
+              >
+                <MapPin className="w-4 h-4 text-secondary" />
+                <span className="text-primary-foreground text-sm">Bottola, Khilkhet, Dhaka-1229</span>
+              </a>
+            </div>
+
+            {/* Second Row: Phone, Email & Facebook */}
+            <div className="flex flex-wrap justify-center items-center gap-4">
               <a 
                 href="tel:+8801758158170" 
                 className="flex items-center gap-2 px-4 py-2 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-full hover:bg-primary-foreground/20 transition-all group"
@@ -143,11 +173,6 @@ const HeroSection = () => {
                 <span className="text-primary-foreground text-sm sm:hidden">Email Us</span>
               </a>
 
-              <div className="flex items-center gap-2 px-4 py-2 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-full">
-                <Calendar className="w-4 h-4 text-secondary" />
-                <span className="text-primary-foreground text-sm">Established 2019</span>
-              </div>
-
               <a 
                 href="https://www.facebook.com/Northvcsc" 
                 target="_blank" 
@@ -156,17 +181,6 @@ const HeroSection = () => {
               >
                 <Facebook className="w-4 h-4 text-secondary" />
                 <span className="text-primary-foreground text-sm">Facebook</span>
-              </a>
-
-              <a 
-                href="https://maps.google.com/?q=Bottola,Khilkhet,Dhaka-1229" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-full hover:bg-primary-foreground/20 transition-all group"
-              >
-                <MapPin className="w-4 h-4 text-secondary" />
-                <span className="text-primary-foreground text-sm hidden sm:inline">Bottola, Khilkhet, Dhaka</span>
-                <span className="text-primary-foreground text-sm sm:hidden">Location</span>
               </a>
             </div>
           </div>

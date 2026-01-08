@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Newspaper, Clock, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
@@ -7,6 +8,11 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { allNews } from "@/data/newsEventsData";
 
 const News = () => {
+  // Scroll to top on page load
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <Layout>
       <section className="py-20 bg-muted/30">
@@ -16,7 +22,7 @@ const News = () => {
             <Link to="/">
               <Button variant="ghost" className="text-muted-foreground hover:text-foreground">
                 <ArrowLeft className="mr-2 w-4 h-4" />
-                Back to Home
+                হোমে ফিরে যান
               </Button>
             </Link>
           </div>
@@ -28,10 +34,10 @@ const News = () => {
                 <div className="w-14 h-14 bg-secondary-foreground/20 rounded-xl flex items-center justify-center">
                   <Newspaper className="w-7 h-7" />
                 </div>
-                Latest News
+                সর্বশেষ সংবাদ
               </CardTitle>
               <p className="text-secondary-foreground/80 mt-2 text-lg">
-                Stay updated with the latest happenings and achievements at our school
+                আমাদের বিদ্যালয়ের সাম্প্রতিক ঘটনা এবং অর্জনসমূহ
               </p>
             </CardHeader>
           </Card>
@@ -43,10 +49,10 @@ const News = () => {
                 <Table>
                   <TableHeader>
                     <TableRow className="bg-secondary/20 hover:bg-secondary/20">
-                      <TableHead className="text-gold-dark font-semibold w-16">#</TableHead>
-                      <TableHead className="text-gold-dark font-semibold">Headline</TableHead>
-                      <TableHead className="text-gold-dark font-semibold hidden md:table-cell">Summary</TableHead>
-                      <TableHead className="text-gold-dark font-semibold w-40">Date</TableHead>
+                      <TableHead className="text-gold-dark font-semibold w-16">ক্রমিক</TableHead>
+                      <TableHead className="text-gold-dark font-semibold">শিরোনাম</TableHead>
+                      <TableHead className="text-gold-dark font-semibold hidden md:table-cell">সারসংক্ষেপ</TableHead>
+                      <TableHead className="text-gold-dark font-semibold w-40">তারিখ</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
