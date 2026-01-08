@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import { facilitiesData } from "@/data/facilitiesData";
@@ -24,6 +25,10 @@ const iconMap: Record<string, React.ElementType> = {
 const FacilityPage = () => {
   const { slug } = useParams<{ slug: string }>();
   const facility = facilitiesData.find((f) => f.slug === slug);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [slug]);
 
   if (!facility) {
     return (

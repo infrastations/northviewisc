@@ -30,6 +30,16 @@ const HeroSection = () => {
 
   return (
     <section className="relative min-h-[85vh] flex items-center overflow-hidden">
+      {/* Base background with first image to prevent flash */}
+      <div className="absolute inset-0">
+        <img
+          src={heroImages[0]}
+          alt="School background"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/75 to-primary/60" />
+      </div>
+      
       {/* Background Images Slideshow */}
       {heroImages.map((img, index) => (
         <div

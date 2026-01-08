@@ -6,99 +6,99 @@ import { Button } from "@/components/ui/button";
 const notices = [
   {
     id: 1,
-    title: "Important: Parent-Teacher Meeting Schedule",
-    description: "All parents are requested to attend the scheduled meeting to discuss academic progress.",
-    date: "December 20, 2025",
+    title: "গুরুত্বপূর্ণ: অভিভাবক-শিক্ষক সভার সময়সূচী",
+    description: "শিক্ষার্থীদের একাডেমিক অগ্রগতি নিয়ে আলোচনার জন্য সকল অভিভাবকদের নির্ধারিত সভায় উপস্থিত থাকার অনুরোধ করা হচ্ছে।",
+    date: "২০ ডিসেম্বর, ২০২৫",
   },
   {
     id: 2,
-    title: "Winter Vacation Announcement",
-    description: "School will remain closed for winter vacation from December 25 to January 5.",
-    date: "December 15, 2025",
+    title: "শীতকালীন ছুটির ঘোষণা",
+    description: "২৫ ডিসেম্বর থেকে ৫ জানুয়ারি পর্যন্ত শীতকালীন ছুটির জন্য স্কুল বন্ধ থাকবে।",
+    date: "১৫ ডিসেম্বর, ২০২৫",
   },
   {
     id: 3,
-    title: "Annual Sports Day Registration Open",
-    description: "Register your children for various sports events. Last date: December 28.",
-    date: "December 10, 2025",
+    title: "বার্ষিক ক্রীড়া দিবসের নিবন্ধন শুরু",
+    description: "বিভিন্ন ক্রীড়া প্রতিযোগিতায় আপনার সন্তানদের নিবন্ধন করুন। শেষ তারিখ: ২৮ ডিসেম্বর।",
+    date: "১০ ডিসেম্বর, ২০২৫",
   },
   {
     id: 4,
-    title: "Half-Yearly Examination Schedule",
-    description: "The half-yearly examinations will commence from November 25. The detailed routine is attached.",
-    date: "November 10, 2025",
+    title: "অর্ধ-বার্ষিক পরীক্ষার সময়সূচী",
+    description: "অর্ধ-বার্ষিক পরীক্ষা ২৫ নভেম্বর থেকে শুরু হবে। বিস্তারিত রুটিন সংযুক্ত করা হয়েছে।",
+    date: "১০ নভেম্বর, ২০২৫",
   },
   {
     id: 5,
-    title: "Library Book Return Reminder",
-    description: "Students are requested to return all borrowed library books before the term break starts.",
-    date: "October 25, 2025",
+    title: "লাইব্রেরি বই ফেরত দেওয়ার নোটিশ",
+    description: "শিক্ষার্থীদের সেমিস্টার বিরতি শুরুর আগে সকল ধার করা লাইব্রেরি বই ফেরত দেওয়ার অনুরোধ করা হচ্ছে।",
+    date: "২৫ অক্টোবর, ২০২৫",
   },
 ];
 
 const events = [
   {
     id: 1,
-    title: "Annual Cultural Program Rehearsals",
-    description: "Final rehearsals for the annual cultural program. All participants must attend.",
-    date: "December 28, 2025",
+    title: "বার্ষিক সাংস্কৃতিক অনুষ্ঠানের মহড়া",
+    description: "বার্ষিক সাংস্কৃতিক অনুষ্ঠানের চূড়ান্ত মহড়া। সকল অংশগ্রহণকারীদের উপস্থিত থাকতে হবে।",
+    date: "২৮ ডিসেম্বর, ২০২৫",
   },
   {
     id: 2,
-    title: "Science Fair 2024 Planning Meeting",
-    description: "Planning session for the upcoming science fair. Teachers and coordinators required.",
-    date: "January 5, 2026",
+    title: "বিজ্ঞান মেলা ২০২৪ পরিকল্পনা সভা",
+    description: "আসন্ন বিজ্ঞান মেলার পরিকল্পনা সেশন। শিক্ষক ও সমন্বয়কারীদের প্রয়োজন।",
+    date: "৫ জানুয়ারি, ২০২৬",
   },
   {
     id: 3,
-    title: "National Victory Day, 2025",
-    description: "Celebration of Victory Day with special programs and flag hoisting ceremony.",
-    date: "December 16, 2025",
+    title: "জাতীয় বিজয় দিবস, ২০২৫",
+    description: "বিশেষ অনুষ্ঠান ও পতাকা উত্তোলনের মাধ্যমে বিজয় দিবস উদযাপন।",
+    date: "১৬ ডিসেম্বর, ২০২৫",
   },
   {
     id: 4,
-    title: "Inter-School Debate Championship",
-    description: "Hosting the regional debate championship finals in the school auditorium.",
-    date: "November 15, 2025",
+    title: "আন্তঃস্কুল বিতর্ক প্রতিযোগিতা",
+    description: "স্কুল অডিটোরিয়ামে আঞ্চলিক বিতর্ক চ্যাম্পিয়নশিপ ফাইনাল আয়োজন।",
+    date: "১৫ নভেম্বর, ২০২৫",
   },
   {
     id: 5,
-    title: "Teachers' Day Celebration",
-    description: "A cultural event organized by students to honor the teaching faculty.",
-    date: "October 05, 2025",
+    title: "শিক্ষক দিবস উদযাপন",
+    description: "শিক্ষকমণ্ডলীকে সম্মান জানাতে শিক্ষার্থীদের আয়োজিত সাংস্কৃতিক অনুষ্ঠান।",
+    date: "৫ অক্টোবর, ২০২৫",
   },
 ];
 
 const news = [
   {
     id: 1,
-    headline: "Northview Students Excel in National Math Olympiad",
-    summary: "Our students secured top positions in the National Mathematics Olympiad 2023.",
-    date: "December 22, 2023",
+    headline: "জাতীয় গণিত অলিম্পিয়াডে নর্থভিউ শিক্ষার্থীদের সাফল্য",
+    summary: "আমাদের শিক্ষার্থীরা জাতীয় গণিত অলিম্পিয়াড ২০২৩-এ শীর্ষ স্থান অর্জন করেছে। প্রতিযোগিতায় ৫০টিরও বেশি স্কুল অংশগ্রহণ করেছিল।",
+    date: "২২ ডিসেম্বর, ২০২৩",
   },
   {
     id: 2,
-    headline: "New Library Inaugurated with Modern Facilities",
-    summary: "State-of-the-art library with digital resources and reading zones now open.",
-    date: "December 18, 2023",
+    headline: "আধুনিক সুবিধা সহ নতুন লাইব্রেরি উদ্বোধন",
+    summary: "ডিজিটাল রিসোর্স এবং পড়ার জোন সহ অত্যাধুনিক লাইব্রেরি এখন শিক্ষার্থীদের জন্য উন্মুক্ত।",
+    date: "১৮ ডিসেম্বর, ২০২৩",
   },
   {
     id: 3,
-    headline: "Community Outreach Program Successful",
-    summary: "Students participated in community service activities benefiting local residents.",
-    date: "December 12, 2023",
+    headline: "কমিউনিটি সেবা কার্যক্রম সফল",
+    summary: "শিক্ষার্থীরা স্থানীয় বাসিন্দাদের উপকারে আসে এমন কমিউনিটি সেবা কার্যক্রমে অংশগ্রহণ করেছে।",
+    date: "১২ ডিসেম্বর, ২০২৩",
   },
   {
     id: 4,
-    headline: "School Football Team Wins Regional Cup",
-    summary: "The U-16 football team defeated St. Xavier's to bring home the Regional Trophy.",
-    date: "November 02, 2025",
+    headline: "স্কুল ফুটবল দল আঞ্চলিক কাপ জয়",
+    summary: "অনূর্ধ্ব-১৬ ফুটবল দল সেন্ট জেভিয়ার্সকে হারিয়ে আঞ্চলিক ট্রফি ঘরে এনেছে। দলের সকল সদস্যকে অভিনন্দন।",
+    date: "২ নভেম্বর, ২০২৫",
   },
   {
     id: 5,
-    headline: "New Solar Panels Installed",
-    summary: "The school has switched to 50% renewable energy with new solar panels on the main block.",
-    date: "August 20, 2025",
+    headline: "নতুন সোলার প্যানেল স্থাপন",
+    summary: "স্কুল মূল ভবনে নতুন সোলার প্যানেল স্থাপনের মাধ্যমে ৫০% নবায়নযোগ্য শক্তিতে রূপান্তরিত হয়েছে।",
+    date: "২০ আগস্ট, ২০২৫",
   },
 ];
 
@@ -108,9 +108,9 @@ const NewsEventsSection = () => {
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-12">
-          <span className="text-secondary font-semibold text-sm uppercase tracking-wider">Stay Updated</span>
+          <span className="text-secondary font-semibold text-sm uppercase tracking-wider">আপডেট থাকুন</span>
           <h2 className="text-3xl md:text-4xl font-display font-bold text-primary mt-2 mb-4">
-            News, Events & Notices
+            সংবাদ, অনুষ্ঠান ও বিজ্ঞপ্তি
           </h2>
           <div className="w-24 h-1 bg-secondary mx-auto rounded-full"></div>
         </div>
@@ -123,7 +123,7 @@ const NewsEventsSection = () => {
                 <div className="w-10 h-10 bg-primary-foreground/20 rounded-lg flex items-center justify-center">
                   <Bell className="w-5 h-5" />
                 </div>
-                Notice Board
+                নোটিশ বোর্ড
               </CardTitle>
             </CardHeader>
             <CardContent className="p-0">
@@ -146,7 +146,7 @@ const NewsEventsSection = () => {
               <div className="p-4 border-t border-border">
                 <Link to="/notices">
                   <Button variant="ghost" className="w-full text-primary hover:text-primary hover:bg-primary/10 group">
-                    View All Notices
+                    সকল বিজ্ঞপ্তি দেখুন
                     <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </Button>
                 </Link>
@@ -161,7 +161,7 @@ const NewsEventsSection = () => {
                 <div className="w-10 h-10 bg-primary-foreground/20 rounded-lg flex items-center justify-center">
                   <Calendar className="w-5 h-5" />
                 </div>
-                Latest Events
+                সর্বশেষ অনুষ্ঠান
               </CardTitle>
             </CardHeader>
             <CardContent className="p-0">
@@ -184,7 +184,7 @@ const NewsEventsSection = () => {
               <div className="p-4 border-t border-border">
                 <Link to="/events">
                   <Button variant="ghost" className="w-full text-forest hover:text-forest hover:bg-forest/10 group">
-                    View All Events
+                    সকল অনুষ্ঠান দেখুন
                     <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </Button>
                 </Link>
@@ -199,7 +199,7 @@ const NewsEventsSection = () => {
                 <div className="w-10 h-10 bg-secondary-foreground/20 rounded-lg flex items-center justify-center">
                   <Newspaper className="w-5 h-5" />
                 </div>
-                Latest News
+                সর্বশেষ সংবাদ
               </CardTitle>
             </CardHeader>
             <CardContent className="p-0">
@@ -220,7 +220,7 @@ const NewsEventsSection = () => {
               <div className="p-4 border-t border-border">
                 <Link to="/news">
                   <Button variant="ghost" className="w-full text-gold-dark hover:text-gold-dark hover:bg-secondary/20 group">
-                    View All News
+                    সকল সংবাদ দেখুন
                     <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </Button>
                 </Link>
