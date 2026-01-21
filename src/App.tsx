@@ -33,7 +33,7 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter>
+      <BrowserRouter basename="/northviewisc">
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/welcome-message" element={<WelcomeMessage />} />
